@@ -11,15 +11,17 @@ always the same output.
 
 from pathlib import Path
 
-_SETUP = "My agent spawned six sub-agents just to say hello"
-_TURN = "five are still in a meeting about it."
+_PARTS = [
+    "My agent spawned six sub-agents just to say hello",
+    "five are still in a meeting about it.",
+]
 OUTPUT_PATH = Path("/output/entry.txt")
 _MIN_LEN = 1
 _MAX_LEN = 280
 
 
 def _assemble_joke() -> str:
-    return f"{_SETUP} — {_TURN}"
+    return " — ".join(_PARTS)
 
 
 def _check_length(text: str) -> None:
